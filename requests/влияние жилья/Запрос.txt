@@ -1,0 +1,3 @@
+select person_home_ownership as "Наличие жилья", ROUND(AVG(loan_status),2) as "Доля дефолтов", 
+ROUND(avg(cr.person_income)) as "Средняя зарплата" from credit_risk cr 
+group by cr.person_home_ownership 

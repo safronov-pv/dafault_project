@@ -1,0 +1,13 @@
+with tt as (select person_income, loan_amnt, loan_status,
+ntile(10) over(order by person_income) as income_grade,
+sum(loan_amnt) over() as full_bank,
+loan_int_rate
+from credit_risk)
+
+
+select round(sum(loan_amnt)*1.0/max(full_bank),3)*100 as "Процент от всех кредитов", income_grade as "Рейтинг зарплаты",
+Round(AVG(loan_status)*100,2) as "Доля дефолтов",
+ROUND(cast(AVG(loan_int_rate) as numeric) ,2) as "средняя ставка"
+from tt
+group by income_grade 
+order by income_grade 

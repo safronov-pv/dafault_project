@@ -1,0 +1,6 @@
+SELECT person_home_ownership AS "Наличие жилья", loan_grade AS "Кредитный статус",
+COUNT(*) AS "Количество",
+ROUND(AVG(loan_status) * 100, 2) AS "Доля дефолтов, %"
+FROM credit_risk
+GROUP BY person_home_ownership, loan_grade
+ORDER BY person_home_ownership, loan_grade
